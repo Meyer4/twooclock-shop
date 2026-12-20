@@ -1,4 +1,4 @@
-# Two O'Clock Watch Store — Operations Guide
+# Twoclock Watch Store — Operations Guide
 
 ## Environment variables
 
