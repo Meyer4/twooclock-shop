@@ -244,3 +244,14 @@ export const policyPages = pgTable("policy_pages", {
   body: text("body").notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
+
+// ── Uploaded photos ─────────────────────────────────────────────────────────
+// Product photos added from the admin. Stored as base64 text so the same code
+// works on both database drivers; the browser shrinks each photo before upload.
+export const media = pgTable("media", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  mime: text("mime").notNull(),
+  dataBase64: text("data_base64").notNull(),
+  sizeBytes: integer("size_bytes").notNull(),
+  createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+});

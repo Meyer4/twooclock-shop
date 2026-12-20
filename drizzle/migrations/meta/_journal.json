@@ -64,6 +64,20 @@
       "when": 1796028300000,
       "tag": "0008_policy_pages_seed",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796114700000,
+      "tag": "0009_rename_shop",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796201100000,
+      "tag": "0010_media",
+      "breakpoints": true
     }
   ]
 }
