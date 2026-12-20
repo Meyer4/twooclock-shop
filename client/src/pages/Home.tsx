@@ -63,7 +63,7 @@ export default function Home() {
                 />
               ) : (
                 <div className="flex h-full w-full items-center justify-center">
-                  <span className="eyebrow text-muted-foreground">Two O&rsquo;Clock</span>
+                  <span className="eyebrow text-muted-foreground">Twoclock</span>
                 </div>
               )}
             </div>
@@ -241,7 +241,7 @@ export default function Home() {
               The fastest way to buy is WhatsApp — we&rsquo;ll confirm stock and arrange pickup.
             </p>
             <a
-              href={whatsappLink(s?.phone, "Hello Two O'Clock Watch Store — I'd like to ask about a piece.") ?? "#"}
+              href={whatsappLink(s?.phone, "Hello Twoclock Watch Store — I'd like to ask about a piece.") ?? "#"}
               target="_blank"
               rel="noreferrer noopener"
               className="mt-3 inline-flex items-center gap-1.5 text-[0.7rem] font-medium uppercase tracking-widest text-brass hover:underline"

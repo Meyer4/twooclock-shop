@@ -48,7 +48,7 @@ describe("productEnquiry", () => {
 
   it("is unchanged when nothing was chosen", () => {
     expect(productEnquiry(watch)).toBe(
-      "Hello Two O'Clock Watch Store — I'm interested in the Classic Silver (Quartz) at MK 99,800. Is it available?",
+      "Hello Twoclock Watch Store — I'm interested in the Classic Silver (Quartz) at MK 99,800. Is it available?",
     );
   });
 });

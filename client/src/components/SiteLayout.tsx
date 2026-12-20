@@ -36,7 +36,7 @@ export function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5 sm:h-20 sm:px-8">
         <Link to="/" className="group flex flex-col leading-none">
           <span className="font-display text-lg tracking-tight text-foreground sm:text-xl">
-            Two O&rsquo;Clock
+            Twoclock
           </span>
           <span className="eyebrow mt-1 text-[0.6rem] sm:text-[0.65rem]">Watch Store</span>
         </Link>
@@ -90,7 +90,7 @@ export function SiteHeader() {
             </Link>
           )}
           <a
-            href={whatsappLink(settings.data?.phone, "Hello Two O'Clock Watch Store — I'd like to ask about a piece.") ?? "#"}
+            href={whatsappLink(settings.data?.phone, "Hello Twoclock Watch Store — I'd like to ask about a piece.") ?? "#"}
             target="_blank"
             rel="noreferrer noopener"
             className="hidden items-center gap-2 rounded-sm bg-primary px-4 py-2 text-[0.7rem] font-medium uppercase tracking-widest text-primary-foreground transition-opacity hover:opacity-85 sm:flex"
@@ -146,7 +146,7 @@ export function SiteFooter() {
     <footer className="mt-24 border-t border-border bg-secondary/40">
       <div className="mx-auto grid max-w-6xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-5">
         <div className="md:col-span-2">
-          <p className="font-display text-2xl text-foreground">Two O&rsquo;Clock</p>
+          <p className="font-display text-2xl text-foreground">Twoclock</p>
           <p className="eyebrow mt-1">Watch Store</p>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
             {s?.tagline ?? "Watches and sneakers, picked with care."}
@@ -165,7 +165,7 @@ export function SiteFooter() {
             )}
             {s?.phone && (
               <a
-                href={whatsappLink(s.phone, "Hello Two O'Clock Watch Store.") ?? "#"}
+                href={whatsappLink(s.phone, "Hello Twoclock Watch Store.") ?? "#"}
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label="WhatsApp"
@@ -238,7 +238,7 @@ export function SiteFooter() {
       <div className="border-t border-border/70">
         <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:px-8">
           <p>
-            &copy; {new Date().getFullYear()} {s?.shopName ?? "Two O'Clock Watch Store"}. All rights
+            &copy; {new Date().getFullYear()} {s?.shopName ?? "Twoclock Watch Store"}. All rights
             reserved.
           </p>
           <p>Lilongwe, Malawi</p>

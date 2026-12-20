@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SUFFIX = "Two O'Clock Watch Store";
+const SUFFIX = "Twoclock Watch Store";
 
 export function usePageTitle(title: string | null | undefined): void {
   useEffect(() => {

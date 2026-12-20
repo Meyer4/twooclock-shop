@@ -22,6 +22,7 @@ import { useAdmin } from "@/lib/admin-auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { PhotoUploader } from "@/components/PhotoUploader";
 import { cn } from "@/lib/utils";
 import { formatPrice, productColors, type Product, type Settings } from "@/lib/shop";
 import { OverviewTab } from "./admin/OverviewTab";
@@ -46,7 +47,7 @@ export default function Admin() {
       <header className="border-b border-border bg-background">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-4 sm:px-8">
           <div className="flex items-center gap-3">
-            <span className="font-display text-lg text-foreground">Two O&rsquo;Clock</span>
+            <span className="font-display text-lg text-foreground">Twoclock</span>
             <span className="rounded-sm bg-brass/10 px-2 py-0.5 text-[0.6rem] font-medium uppercase tracking-widest text-brass">
               Admin
             </span>
@@ -233,8 +234,9 @@ function ProductsTab() {
               id="p-image"
               value={form.imageUrl}
               onChange={(e) => setForm({ ...form, imageUrl: e.target.value })}
-              placeholder="/products/land-dweller.jpg"
+              placeholder="Add a photo below, or paste an image link"
             />
+            <PhotoUploader label="Choose photo from your phone" onUploaded={(url) => setForm((prev) => ({ ...prev, imageUrl: url }))} />
           </div>
           <div className="space-y-1.5 sm:col-span-2">
             <Label htmlFor="p-desc">Description</Label>
@@ -469,7 +471,7 @@ function SettingsTab() {
   if (settings.isLoading) return <p className="text-sm text-muted-foreground">Loading…</p>;
 
   const fields: Array<[keyof Settings, string, string]> = [
-    ["shopName", "Shop name", "Two O'Clock Watch Store"],
+    ["shopName", "Shop name", "Twoclock Watch Store"],
     ["tagline", "Tagline", "Watches and sneakers, picked with care."],
     ["city", "City", "Lilongwe, Malawi"],
     ["address", "Address", "Glalle Complex, Lilongwe"],

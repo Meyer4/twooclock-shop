@@ -87,7 +87,7 @@ export default function VisitPage() {
                 <div className="mt-4 flex flex-wrap gap-2">
                   {s?.phone && (
                     <a
-                      href={whatsappLink(s.phone, "Hello Two O'Clock Watch Store — I'd like to visit.") ?? "#"}
+                      href={whatsappLink(s.phone, "Hello Twoclock Watch Store — I'd like to visit.") ?? "#"}
                       target="_blank"
                       rel="noreferrer noopener"
                       className="inline-flex items-center gap-2 rounded-sm bg-primary px-4 py-2.5 text-[0.65rem] font-medium uppercase tracking-widest text-primary-foreground"

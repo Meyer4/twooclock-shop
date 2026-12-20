@@ -292,7 +292,7 @@ export default function ProductPage() {
               <ShareButton
                 path={`/product/${p.slug}`}
                 title={p.name}
-                text={`${p.name} at Two O'Clock Watch Store`}
+                text={`${p.name} at Twoclock Watch Store`}
                 className="justify-center pt-2"
                 compact
               />

@@ -141,7 +141,7 @@ export function productEnquiry(p: Product, selection: EnquirySelection = {}): st
     selection.size ? `Size: ${selection.size}` : null,
   ].filter((part): part is string => part !== null);
   const choiceText = choices.length > 0 ? ` (${choices.join(", ")})` : "";
-  return `Hello Two O'Clock Watch Store — I'm interested in the ${p.name}${
+  return `Hello Twoclock Watch Store — I'm interested in the ${p.name}${
     p.subtitle ? ` (${p.subtitle})` : ""
   }${price}${choiceText}. Is it available?`;
 }
@@ -149,7 +149,7 @@ export function productEnquiry(p: Product, selection: EnquirySelection = {}): st
 /** Message for a product that is sold out: asks about alternatives or a restock
  *  instead of presenting the piece as something that can be ordered now. */
 export function soldOutEnquiry(p: Product): string {
-  return `Hello Two O'Clock Watch Store — I saw that the ${p.name} is sold out. Do you have something similar, or will it be restocked?`;
+  return `Hello Twoclock Watch Store — I saw that the ${p.name} is sold out. Do you have something similar, or will it be restocked?`;
 }
 
 export const COLLECTION_LABEL: Record<string, string> = {
@@ -209,7 +209,7 @@ export function lineLabel(line: Pick<OrderLineView, "color" | "size">): string {
 
 /** The WhatsApp message that carries a whole cart, with the order reference. */
 export function orderMessage(lines: OrderLineView[], o: OrderMessageOptions): string {
-  const head = o.ref ? `Hello Two O'Clock Watch Store — order ${o.ref}` : "Hello Two O'Clock Watch Store — I'd like to order";
+  const head = o.ref ? `Hello Twoclock Watch Store — order ${o.ref}` : "Hello Twoclock Watch Store — I'd like to order";
   const part = o.part && o.part.of > 1 ? ` (message ${o.part.index} of ${o.part.of})` : "";
   const items = lines.map((l) => {
     const price = l.unitPriceCents !== null ? ` — ${formatPrice(l.unitPriceCents * l.qty, o.currency)}` : " — price to confirm";

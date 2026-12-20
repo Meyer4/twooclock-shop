@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ShareButton } from "@/components/ShareButton";
+import { PhotoUploader } from "@/components/PhotoUploader";
 import { parseJson, productSizes, type Product } from "@/lib/shop";
 
 function toCount(raw: string): number | null {
@@ -120,7 +121,8 @@ function DetailsEditor({ product }: { product: Product }) {
       </div>
       <div className="space-y-1.5">
         <Label htmlFor={`im-${product.id}`}>Main photo</Label>
-        <Input id={`im-${product.id}`} value={image} onChange={(e) => setImage(e.target.value)} />
+        <Input id={`im-${product.id}`} value={image} onChange={(e) => setImage(e.target.value)} placeholder="Add a photo below, or paste an image link" />
+        <PhotoUploader label="Choose main photo" onUploaded={(url) => setImage(url)} />
       </div>
       <div className="space-y-1.5">
         <Label htmlFor={`ex-${product.id}`}>More photos (one link per line)</Label>
@@ -130,6 +132,10 @@ function DetailsEditor({ product }: { product: Product }) {
           onChange={(e) => setExtra(e.target.value)}
           rows={3}
           className="w-full rounded-sm border border-input bg-transparent px-3 py-2 text-sm"
+        />
+        <PhotoUploader
+          label="Add more photos"
+          onUploaded={(url) => setExtra((prev) => (prev.trim() ? `${prev.trim()}\n${url}` : url))}
         />
       </div>
       {save.error && <p className="text-xs text-destructive">{save.error.message}</p>}
@@ -171,7 +177,7 @@ export function ProductManager({ product }: { product: Product }) {
         </div>
         <div className="space-y-2">
           <p className="eyebrow">Share</p>
-          <ShareButton path={`/product/${product.slug}`} title={product.name} text={`${product.name} at Two O'Clock Watch Store`} compact />
+          <ShareButton path={`/product/${product.slug}`} title={product.name} text={`${product.name} at Twoclock Watch Store`} compact />
           <a
             href={`/product/${product.slug}`}
             target="_blank"

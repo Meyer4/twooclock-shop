@@ -5,7 +5,7 @@
    Dark mode is class-based (add `dark` on <html>/<body>); shadcn/ui token set. */
 @custom-variant dark (&:is(.dark *));
 
-/* ── Two O'Clock Watch Store ────────────────────────────────────────────────
+/* ── Twoclock Watch Store ────────────────────────────────────────────────
    Warm off-white paper, deep ink, and a brass accent. The palette is taken
    from the shop's own live stylesheet so the rebuild matches what customers
    already know: #faf8f4 paper, #1a1815 ink, #b08d57 brass. */

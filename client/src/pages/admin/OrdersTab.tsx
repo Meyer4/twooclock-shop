@@ -73,7 +73,7 @@ export function OrdersTab() {
             const chat = o.customerPhone
               ? whatsappLink(
                   o.customerPhone,
-                  `Hello${o.customerName ? ` ${o.customerName}` : ""}, this is Two O'Clock Watch Store about your order ${o.ref}.`,
+                  `Hello${o.customerName ? ` ${o.customerName}` : ""}, this is Twoclock Watch Store about your order ${o.ref}.`,
                 )
               : null;
             return (

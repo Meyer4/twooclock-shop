@@ -19,7 +19,7 @@ export default function PolicyPage() {
   const settings = trpc.settings.get.useQuery();
   usePageTitle(valid ? (page.data?.title ?? POLICY_LABEL[slug]) : "Page not found");
 
-  const whatsapp = whatsappLink(settings.data?.phone, "Hello Two O'Clock Watch Store — I have a question.");
+  const whatsapp = whatsappLink(settings.data?.phone, "Hello Twoclock Watch Store — I have a question.");
 
   return (
     <SiteLayout>

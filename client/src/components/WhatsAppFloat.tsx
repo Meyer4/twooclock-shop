@@ -6,7 +6,7 @@ export function WhatsAppFloat() {
   const settings = trpc.settings.get.useQuery();
   const link = whatsappLink(
     settings.data?.whatsappWatches ?? settings.data?.phone,
-    "Hello Two O'Clock Watch Store — I'd like to ask about a piece.",
+    "Hello Twoclock Watch Store — I'd like to ask about a piece.",
   );
   if (!link) return null;
   return (

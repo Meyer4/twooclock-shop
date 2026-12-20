@@ -96,7 +96,7 @@ export default function Registry() {
     <main className="min-h-screen bg-secondary/40 px-5 py-12">
       <div className="mx-auto w-full max-w-2xl">
         <Link to="/" className="mb-8 flex flex-col items-center leading-none">
-          <span className="font-display text-2xl text-foreground">Two O&rsquo;Clock</span>
+          <span className="font-display text-2xl text-foreground">Twoclock</span>
           <span className="eyebrow mt-1.5">Admin sign-up</span>
         </Link>
 
