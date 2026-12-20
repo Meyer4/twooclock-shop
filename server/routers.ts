@@ -36,6 +36,7 @@ import type { products } from "../drizzle/schema";
 import { hit, reset, clientIp, LIMITS } from "./rate-limit";
 import { OrderError, priceOrder } from "./orders";
 import { buildReport } from "./reports";
+import { MAX_PHOTO_BASE64_CHARS, MAX_PHOTO_BYTES, detectPhotoMime, mediaUrl } from "../shared/media";
 import {
   FULFILMENTS,
   MAX_LINE_QTY,
@@ -753,6 +754,26 @@ const settingsRouter = router({
     }),
 });
 
+const mediaRouter = router({
+  upload: adminProcedure
+    .input(z.object({ dataBase64: z.string().min(16).max(MAX_PHOTO_BASE64_CHARS) }))
+    .mutation(async ({ input }) => {
+      if (!/^[A-Za-z0-9+/]+={0,2}$/.test(input.dataBase64)) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "That file could not be read as a photo." });
+      }
+      const bytes = Buffer.from(input.dataBase64, "base64");
+      if (bytes.length === 0 || bytes.length > MAX_PHOTO_BYTES) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "That photo is too large. Choose a smaller one." });
+      }
+      const mime = detectPhotoMime(bytes);
+      if (!mime) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "Only JPEG, PNG or WebP photos can be added." });
+      }
+      const row = await q.saveMedia({ mime, dataBase64: bytes.toString("base64"), sizeBytes: bytes.length });
+      return { url: mediaUrl(row.id) };
+    }),
+});
+
 export const appRouter = router({
   auth: authRouter,
   products: productsRouter,
@@ -762,6 +783,7 @@ export const appRouter = router({
   policies: policiesRouter,
   social: socialRouter,
   settings: settingsRouter,
+  media: mediaRouter,
 });
 
 export type AppRouter = typeof appRouter;

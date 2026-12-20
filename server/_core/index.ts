@@ -13,6 +13,7 @@ import { env } from "./env";
 import { verifyJobRequest } from "./job-signature";
 import { pingDatabase } from "../db";
 import { decorateHtml, serveRobots, serveSitemap } from "../page-meta";
+import { serveMedia } from "../media-route";
 import { originGuard, parseAllowedOrigins, securityHeaders } from "./security";
 
 // Single process: tRPC API + scoped storage proxy + job callbacks + (prod) SPA.
@@ -38,6 +39,7 @@ app.get("/api/health", async (c) => {
 
 app.get("/sitemap.xml", (c) => serveSitemap(c));
 app.get("/robots.txt", (c) => serveRobots(c));
+app.get("/media/:id", (c) => serveMedia(c));
 
 // Cookies are SameSite=None in production (the app may be embedded), so state-
 // changing API calls must prove they come from this site.

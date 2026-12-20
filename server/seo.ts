@@ -71,7 +71,7 @@ export function renderHead(baseUrl: string, meta: PageMeta): string {
     `<meta name="description" content="${escapeHtml(description)}" />`,
     `<link rel="canonical" href="${escapeHtml(url)}" />`,
     meta.noindex ? `<meta name="robots" content="noindex, nofollow" />` : "",
-    `<meta property="og:site_name" content="Two O'Clock Watch Store" />`,
+    `<meta property="og:site_name" content="Twoclock Watch Store" />`,
     `<meta property="og:type" content="${meta.type === "product" ? "product" : "website"}" />`,
     `<meta property="og:title" content="${escapeHtml(meta.title)}" />`,
     `<meta property="og:description" content="${escapeHtml(description)}" />`,
@@ -142,19 +142,19 @@ export function productJsonLd(baseUrl: string, p: SeoProduct): unknown {
 const COLLECTION_PAGES: Record<string, { title: string; description: string }> = {
   "/watches": {
     title: "Watches in Lilongwe",
-    description: "Automatic, quartz and dress watches at Two O'Clock Watch Store, Lilongwe. Order on WhatsApp.",
+    description: "Automatic, quartz and dress watches at Twoclock Watch Store, Lilongwe. Order on WhatsApp.",
   },
   "/sneakers": {
     title: "Sneakers in Lilongwe",
-    description: "Jordan, Nike, Crocs and Dr Martens at Two O'Clock Watch Store, Lilongwe. Order on WhatsApp.",
+    description: "Jordan, Nike, Crocs and Dr Martens at Twoclock Watch Store, Lilongwe. Order on WhatsApp.",
   },
   "/accessories": {
     title: "Accessories in Lilongwe",
-    description: "Socks, gift sets and finishing touches at Two O'Clock Watch Store, Lilongwe.",
+    description: "Socks, gift sets and finishing touches at Twoclock Watch Store, Lilongwe.",
   },
   "/visit": {
     title: "Visit the shop in Lilongwe",
-    description: "Find Two O'Clock Watch Store in Lilongwe: address, map, opening hours and WhatsApp numbers.",
+    description: "Find Twoclock Watch Store in Lilongwe: address, map, opening hours and WhatsApp numbers.",
   },
 };
 
@@ -172,7 +172,7 @@ export async function metaForPath(
   lookup: RouteLookup,
   defaultImage: string | null,
 ): Promise<PageMeta> {
-  const shop = settings?.shopName ?? "Two O'Clock Watch Store";
+  const shop = settings?.shopName ?? "Twoclock Watch Store";
   const businessLd = settings ? [localBusinessJsonLd(baseUrl, settings)] : [];
   const base: PageMeta = {
     title: `${shop} — Watches & Sneakers, Lilongwe`,

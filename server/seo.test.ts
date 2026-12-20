@@ -14,7 +14,7 @@ import {
 
 const BASE = "https://shop.example.mw";
 const settings: SeoSettings = {
-  shopName: "Two O'Clock Watch Store",
+  shopName: "Twoclock Watch Store",
   tagline: "Watches and sneakers",
   city: "Lilongwe",
   address: "Glalle Complex",
@@ -66,7 +66,7 @@ describe("metaForPath", () => {
 
   it("falls back to site defaults for an unknown product", async () => {
     const meta = await metaForPath(BASE, "/product/nope", settings, lookup, null);
-    expect(meta.title).toContain("Two O'Clock Watch Store");
+    expect(meta.title).toContain("Twoclock Watch Store");
     expect(meta.type).toBeUndefined();
   });
 

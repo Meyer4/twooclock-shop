@@ -15,6 +15,7 @@ import {
   orderItems,
   testimonials,
   policyPages,
+  media,
 } from "../drizzle/schema";
 import { stockActionFor, type OrderStatus } from "../shared/orders";
 import { makeOrderRef, type PricedLine } from "./orders";
@@ -344,3 +345,21 @@ export async function pingDatabase() {
   await db.execute(sql`select 1`);
 }
 
+
+// ── Uploaded photos ─────────────────────────────────────────────────────────
+export async function saveMedia(input: { mime: string; dataBase64: string; sizeBytes: number }) {
+  const [row] = await db
+    .insert(media)
+    .values(input)
+    .returning({ id: media.id });
+  return row;
+}
+
+export async function getMedia(id: string) {
+  const [row] = await db
+    .select({ mime: media.mime, dataBase64: media.dataBase64 })
+    .from(media)
+    .where(eq(media.id, id))
+    .limit(1);
+  return row ?? null;
+}
