@@ -9,6 +9,7 @@ import { openingHours, whatsappLink } from "@/lib/shop";
 import { useCart } from "@/lib/cart";
 import { POLICY_FOOTER_ORDER, POLICY_LABEL } from "@shared/policies";
 import { WhatsAppFloat } from "./WhatsAppFloat";
+import { ThemeToggle } from "./ThemeToggle";
 
 const NAV = [
   { href: "/", label: "Home" },
@@ -62,6 +63,7 @@ export function SiteHeader() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
           <Link
             to="/search"
             aria-label="Search the shop"

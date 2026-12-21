@@ -93,6 +93,51 @@ export function openingHours(s: Pick<Settings, "hours"> | null | undefined): Ope
   return parseJson<OpeningHours[]>(s?.hours, []);
 }
 
+export type OpenStatus = { open: boolean; label: string };
+
+const DAY_NAMES = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+const DAY_SHORT = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
+
+function dayIndexes(label: string): number[] {
+  const text = label.toLowerCase();
+  const found: number[] = [];
+  DAY_NAMES.forEach((name, i) => {
+    if (text.includes(name) || text.includes(DAY_SHORT[i])) found.push(i);
+  });
+  if (found.length === 2 && /[–-]|to/.test(text)) {
+    const [from, to] = found;
+    const range: number[] = [];
+    for (let d = from; ; d = (d + 1) % 7) {
+      range.push(d);
+      if (d === to) break;
+    }
+    return range;
+  }
+  return found;
+}
+
+function toMinutes(value: string): number {
+  const [h, m] = value.split(":").map(Number);
+  return h * 60 + m;
+}
+
+/** Works out "Open now / Closed" from the hours rows, in Malawi time (UTC+2, no daylight saving). */
+export function openStatus(rows: OpeningHours[], now: Date = new Date()): OpenStatus | null {
+  if (rows.length === 0) return null;
+  const local = new Date(now.getTime() + 2 * 60 * 60 * 1000);
+  const day = local.getUTCDay();
+  const minutes = local.getUTCHours() * 60 + local.getUTCMinutes();
+  const today = rows.find((r) => dayIndexes(r.day).includes(day));
+  if (!today) return null;
+  const times = today.hours.match(/(\d{1,2}:\d{2})\s*[–-]\s*(\d{1,2}:\d{2})/);
+  if (!times) return { open: false, label: "Closed today" };
+  const opens = toMinutes(times[1]);
+  const closes = toMinutes(times[2]);
+  if (minutes >= opens && minutes < closes) return { open: true, label: `Open now · until ${times[2]}` };
+  if (minutes < opens) return { open: false, label: `Closed · opens ${times[1]}` };
+  return { open: false, label: "Closed for today" };
+}
+
 /**
  * Format a price in the shop's own style: "MK 99,800".
  *

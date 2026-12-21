@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   groupByWhatsapp,
+  openStatus,
   orderMessage,
   productEnquiry,
   productImages,
@@ -125,5 +126,34 @@ describe("orderMessage", () => {
     expect(msg).toContain("I will collect from the shop.");
     expect(msg).toContain("Order total: MK 199,600");
     expect(msg).not.toContain("message 1 of");
+  });
+});
+
+describe("openStatus", () => {
+  const rows = [
+    { day: "Monday – Friday", hours: "09:00 – 18:00" },
+    { day: "Saturday", hours: "09:00 – 16:00" },
+    { day: "Sunday", hours: "Closed" },
+  ];
+
+  it("is open during weekday hours in Malawi time", () => {
+    expect(openStatus(rows, new Date("2026-12-21T08:00:00Z"))).toEqual({
+      open: true,
+      label: "Open now · until 18:00",
+    });
+  });
+
+  it("is closed before opening and after closing", () => {
+    expect(openStatus(rows, new Date("2026-12-21T05:00:00Z"))?.label).toBe("Closed · opens 09:00");
+    expect(openStatus(rows, new Date("2026-12-21T17:00:00Z"))?.label).toBe("Closed for today");
+  });
+
+  it("handles Saturday and a closed Sunday", () => {
+    expect(openStatus(rows, new Date("2026-12-19T12:00:00Z"))?.open).toBe(true);
+    expect(openStatus(rows, new Date("2026-12-20T09:00:00Z"))).toEqual({ open: false, label: "Closed today" });
+  });
+
+  it("returns nothing when there are no hours", () => {
+    expect(openStatus([], new Date())).toBeNull();
   });
 });

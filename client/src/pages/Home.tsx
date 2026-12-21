@@ -4,7 +4,7 @@ import { trpc } from "@/_core/trpc";
 import { SiteLayout } from "@/components/SiteLayout";
 import { Testimonials } from "@/components/Testimonials";
 import { ProductGrid, ProductGridSkeleton } from "@/components/ProductCard";
-import { openingHours, whatsappLink, type Product } from "@/lib/shop";
+import { openingHours, openStatus, whatsappLink, type Product } from "@/lib/shop";
 
 export default function Home() {
   const settings = trpc.settings.get.useQuery();
@@ -15,6 +15,7 @@ export default function Home() {
 
   const s = settings.data;
   const hours = openingHours(s);
+  const status = openStatus(hours);
   const featuredList = (featured.data ?? []) as Product[];
   const watchList = (watches.data ?? []) as Product[];
   const sneakerList = (sneakers.data ?? []) as Product[];
@@ -25,7 +26,15 @@ export default function Home() {
       <section className="relative overflow-hidden border-b border-border">
         <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-2 lg:gap-16">
           <div className="max-w-xl">
-            <p className="eyebrow">Lilongwe, Malawi</p>
+            <div className="flex flex-wrap items-center gap-3">
+              <p className="eyebrow">Lilongwe, Malawi</p>
+              {status && (
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-border px-3 py-1 text-[0.65rem] font-medium uppercase tracking-widest text-muted-foreground">
+                  <span className={status.open ? "h-1.5 w-1.5 rounded-full bg-green-500" : "h-1.5 w-1.5 rounded-full bg-muted-foreground/60"} />
+                  {status.label}
+                </span>
+              )}
+            </div>
             <h1 className="mt-4 font-display text-5xl leading-[1.05] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
               Time, kept
               <br />
@@ -50,6 +59,11 @@ export default function Home() {
                 Shop sneakers
               </Link>
             </div>
+            <ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs text-muted-foreground">
+              <li>Order on WhatsApp</li>
+              <li>Pickup in Lilongwe</li>
+              {(s?.airtelMoneyNumber || s?.mpambaNumber) && <li>Airtel Money &amp; TNM Mpamba</li>}
+            </ul>
           </div>
 
           {/* Hero image: the first featured product, or a quiet placeholder. */}
@@ -59,6 +73,8 @@ export default function Home() {
                 <img
                   src={featuredList[0].imageUrl}
                   alt={featuredList[0].name}
+                  fetchPriority="high"
+                  decoding="async"
                   className="h-full w-full object-cover"
                 />
               ) : (

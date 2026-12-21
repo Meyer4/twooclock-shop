@@ -1,13 +1,15 @@
-import { MapPin, Clock, Phone, MessageCircle } from "lucide-react";
+import { MapPin, Clock, Phone, MessageCircle, Wallet } from "lucide-react";
 import { InstagramIcon } from "@/components/InstagramIcon";
 import { trpc } from "@/_core/trpc";
 import { SiteLayout } from "@/components/SiteLayout";
-import { openingHours, whatsappLink } from "@/lib/shop";
+import { openingHours, openStatus, whatsappLink } from "@/lib/shop";
 
 export default function VisitPage() {
   const settings = trpc.settings.get.useQuery();
   const s = settings.data;
   const hours = openingHours(s);
+  const status = openStatus(hours);
+  const hasPayment = Boolean(s?.airtelMoneyNumber || s?.mpambaNumber || s?.paymentNotes);
 
   const mapSrc =
     s?.mapLat && s?.mapLng
@@ -47,6 +49,11 @@ export default function VisitPage() {
               <Clock className="mt-0.5 h-5 w-5 shrink-0 text-brass" />
               <div>
                 <p className="eyebrow">Opening hours</p>
+                {status && (
+                  <p className={status.open ? "mt-2 text-sm font-medium text-green-600" : "mt-2 text-sm font-medium text-muted-foreground"}>
+                    {status.label}
+                  </p>
+                )}
                 <div className="mt-2 space-y-1 text-sm text-foreground">
                   {hours.length > 0 ? (
                     hours.map((h) => (
@@ -66,6 +73,21 @@ export default function VisitPage() {
                 )}
               </div>
             </div>
+
+            {hasPayment && (
+              <div className="flex gap-4">
+                <Wallet className="mt-0.5 h-5 w-5 shrink-0 text-brass" />
+                <div>
+                  <p className="eyebrow">How to pay</p>
+                  <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+                    {s?.airtelMoneyNumber && <p>Airtel Money: <span className="text-foreground">{s.airtelMoneyNumber}</span></p>}
+                    {s?.mpambaNumber && <p>TNM Mpamba: <span className="text-foreground">{s.mpambaNumber}</span></p>}
+                    {s?.paymentAccountName && <p>Account name: <span className="text-foreground">{s.paymentAccountName}</span></p>}
+                    {s?.paymentNotes && <p>{s.paymentNotes}</p>}
+                  </div>
+                </div>
+              </div>
+            )}
 
             <div className="flex gap-4">
               <Phone className="mt-0.5 h-5 w-5 shrink-0 text-brass" />
